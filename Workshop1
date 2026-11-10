@@ -4,53 +4,5 @@
 //Analysis
 
 //Results
-print ('Hello World');
-print ('Hello World 2'); //string data
-print(42); //numerical data
-
-// Variables are used to store objects, and are defined using the keyword var.
-var the_answer = 42; //number
-
-print(the_answer); //Object oriented programming (giving names to numerical variables)
-
-var name_person = 'nick';
-print(name_person);
-
-var city_US = 'San Francisco';
-print(city_US);
-
-var population_SF = 873965;
-print(population_SF);
-
-print('The value for the popualtion variable is:', population_SF);
-
-var cities_AU = ['Brisbae', 'Sydney', 'Adelaide'];
-print(cities_AU);
-
-//Java Script type: dictionary
-
-var cityData = {
-  'city': 'Brisbane',
-  'cords': [-12.1, 37.7],
-  'population' : 20000
-};
-
-// Get Earth Engine working
-var a = 1;
-var b = 2;
-result = (a+b);
-print (result, 'Javascript way'); // computing using Javascript
-
-var result= ee.Number(a).add(b);
-// data first (e.g., a) then function .add
-print(result, 'Earth Engine way');
-
-//lists numbers in sequence between given values
-var yearList = ee.List.sequence(1980, 2020, 5);
-print(yearList)
-
-
-
-
-
-
+print ('Hello World')
+print ('Hello World 2')
