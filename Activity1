@@ -1,0 +1,35 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var image = ee.Image("CGIAR/SRTM90_V4"),
+    table = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Visualising Data Structures 
+
+// Features - Feeature class 
+// Geometry - Vecotr
+//Image - Raster
+
+
+// Set up Map 
+Map.setOptions('Satellite');
+Map.setCenter(174.0638, -39.2891, 10);//boarder of protected area
+
+//Import SRTM data
+//Search places and datasets for data 
+var srtm = ee.Image("CGIAR/SRTM90_V4")
+print(srtm)
+
+// Add image to current map 
+Map.addLayer(srtm) 
+//Inspector shows elevation of pixel selected
+
+// Customise vis colour for readability 
+Map.addLayer(srtm, {palette: ["60afff", "28c2ff", "2af5ff"],min: 0, max: 2500}, 'custom visualization')
+//var elevationVis = {palette: ["60afff", "28c2ff", "2af5ff"]min: 0, max: 2500, palette: []
+// focus vis interest on above sea level 
+// colour setting {palette: [colour/hex code], min: , max:}
+// every value outside of the max will be same colour as max vice versa for min
+
+
+//Features
+var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+Map.addLayer(wdpa,{color: "yellow"},'wdpa') //'wdpa' names layer
