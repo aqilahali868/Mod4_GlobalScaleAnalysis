@@ -1,2 +1,8 @@
 // Computation in Earth Engine 
 
+//Import SRTM data
+//Search places and datasets for data 
+Map.setOptions('Satellite')
+Map.setCentre()
+var srtm = ee.Image("CGIAR/SRTM90_V4")
+Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white']}, 'strm')
