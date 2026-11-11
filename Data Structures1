@@ -24,5 +24,54 @@ Map.addLayer(srtm, {palette: ['black', 'blue', 'orange', 'yellow'],min: 0, max: 
 // every value outside of the max will be same colour as max vice versa for min
 
 //Features
-var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons");
-Map.addLayer = (wdpa, {color: 'yellow'}, 'Protected Areas');
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+Map.addLayer(protected_areas, {color: 'yellow'}, 'Protected Areas');
+
+// How many Protected Areas on Earth based on IUCN List
+var no_pas = protected_areas.size()
+print ('Number of protected areas:',no_pas)
+
+//First 
+var first_pa = protected_areas.sort('STATUS_YR').first()
+print ('First PA:', first_pa)
+
+//Latest
+var latest_pa = protected_areas.sort('STATUS_YR', false).first()
+print ('Latest PA:', latest_pa)
+
+// How many national parks in level II IUCN
+//var iucn_pa = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
+//Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks');
+
+var national_parks = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
+print('National Park Size', national_parks.size());
+Map.addLayer(national_parks, {color: 'lime'}, 'National Parks');
+
+//Spatial Filter 
+var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
+print('countries', countries);
+Map.addLayer(countries);
+
+var nz = countries.filter(ee.Filter.eq('country_co', 'NZ'));
+Map.addLayer(nz, {color:'white'}, 'NZ');
+
+//Filter.bounds : does it occur within set boundary
+var nz_pas = protected_areas.filter(ee.Filter.bounds(nz))
+print('Number of PAs in NZ:', nz_pas.size())
+Map.addLayer(nz_pas, {color: '#a12a88'}, 'NA PAs only')
+
+//Filter by location 
+var nz_nps = national_parks.filter(ee.Filter.bounds(nz))
+print('Number of NPs in NZ:', nz_nps.size())
+Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NA NPs only')
+
+
+//Chain scripts together (pipeline)
+var nz = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //Import data
+        .filter(ee.Filter.eq('country_co', 'NZ')) // spatial filter to country boarder
+var nz_nps = ee.FeatureCollection("WCMC/WDPA/current/polygons") //import data 
+        .filter(ee.Filter.eq('IUCN_CAT', 'II')) //text filter to PA category 
+        .filter(ee.Filter.bounds(nz))
+      
+print('Number NPs in NZ', nz_nps.size())
+Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NZ National Parks')
