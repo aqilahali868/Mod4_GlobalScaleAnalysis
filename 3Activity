@@ -1,7 +1,3 @@
-/**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var image = ee.Image("CGIAR/SRTM90_V4"),
-    table = ee.FeatureCollection("WCMC/WDPA/current/polygons");
-/***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Visualising Data Structures 
 
 // Features - Feeature class 
