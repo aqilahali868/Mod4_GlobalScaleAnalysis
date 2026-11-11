@@ -1,4 +1,4 @@
-//Intro to Earth Engine & Javascript 
+//Intro to Earth Engine & Javascript Basics
 
 // comments - what the code does
 
@@ -41,14 +41,14 @@ print(my_hello_function('world'));
 
 
 
-// Get Earth Engine working
+//Computing with Earth Engine
 var a = 1;
 var b = 2;
-result = (a+b);
+var result = a + b ;
 print (result, 'Javascript way'); // computing using Javascript
 
 var result= ee.Number(a).add(b);
-// data first (e.g., a) then function .add
+// data first (e.g., a) then function .add -  adds first value to teh second (b)
 print(result, 'Earth Engine way'); // computing using Earth Engine
 
 //lists numbers in sequence between given values, in intervals of x = 5
