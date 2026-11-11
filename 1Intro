@@ -20,19 +20,33 @@ print(city_US);
 
 var population_SF = 873965;
 print(population_SF);
-
 print('The value for the popualtion variable is:', population_SF);
 
 var cities_AU = ['Brisbae', 'Sydney', 'Adelaide'];
 print(cities_AU);
 
 //Java Script type: dictionary
-
 var cityData = {
   'city': 'Brisbane',
   'cords': [-12.1, 37.7],
   'population' : 20000
 };
+print(cityData);
+
+//Functions - a way to reuse code and make it easier to read
+var my_hello_function = function(string) {
+  return 'Hello ' + string + '!';
+};
+print(my_hello_function('world'));
+
+//or 
+
+var greet = function(name) {
+    return 'Hello ' + name;
+};
+print(greet('World'));
+print(greet('Readers'));
+
 
 // Get Earth Engine working
 var a = 1;
