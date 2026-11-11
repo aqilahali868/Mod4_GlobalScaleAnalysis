@@ -39,13 +39,6 @@ var my_hello_function = function(string) {
 };
 print(my_hello_function('world'));
 
-//or 
-
-var greet = function(name) {
-    return 'Hello ' + name;
-};
-print(greet('World'));
-print(greet('Readers'));
 
 
 // Get Earth Engine working
