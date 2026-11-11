@@ -14,8 +14,10 @@ Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'],
 // Map pixels categorised as snow (logic: pixel value >  output = 1 or 0)
 // Thresholding operation 
 
-var snow_line = srtm.gt(1800) //height limit
+var snow_line = srtm.gt(1800).selfMask() //height limit
+var tree_line = srtm.gt(1015).selfMask()
 Map.addLayer(snow_line, {palette:['black', 'pink']}, 'snow threshold')
+Map.addLayer(tree_line, {palette:['black', 'green']}, 'tree threshold')
 // appliead to every elevation on a global scale
 // RQ: movement of tree lines as climate warms, e.g., up mountain or at higher elevations
 
