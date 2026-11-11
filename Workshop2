@@ -2,7 +2,21 @@
 
 //Import SRTM data
 //Search places and datasets for data 
-Map.setOptions('Satellite')
-Map.setCentre()
-var srtm = ee.Image("CGIAR/SRTM90_V4")
-Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white']}, 'strm')
+Map.setOptions('Satellite');
+Map.setCenter(174.0638, -39.2891, 10);
+var srtm = ee.Image("CGIAR/SRTM90_V4");
+Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'], min:0, max:2500}, 'srtm')
+
+//var srtm_fixed = srtm.add(10) //adds 10 to each pixel: check inspector before and after
+//Map.addLayer(srtm_fixed, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'], min:0, max:2500}, 'srtm_fixed')
+
+// Distribution of snow line at Mt. T (strm)
+// Map pixels categorised as snow (logic: pixel value >  output = 1 or 0)
+// Thresholding operation 
+
+var snow_line = srtm.gt(1800) //height limit
+Map.addLayer(snow_line, {palette:['black', 'pink']}, 'snow threshold')
+// appliead to every elevation on a global scale
+// RQ: movement of tree lines as climate warms, e.g., up mountain or at higher elevations
+
+//.selfMask() removes zeros from computation e.g., <1800 = 0 i.e., not mapped
