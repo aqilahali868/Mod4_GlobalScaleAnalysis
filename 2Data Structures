@@ -1,13 +1,21 @@
 // Visualising Data Structures 
 
-// Features - Feeature class 
-// Geometry - Vecotr
-//Image - Raster
+
+// Geometry - Vector
+// Features - Geometry + metadata/dictionary of properties dictornary, FeatureCollection e.g., multiple shapes/points in 1 dataset
+//Image - Raster, ImageCollection = stack of images e.g., time series (data over months)
 
 
-// Set up Map 
-Map.setOptions('Satellite');
-Map.setCenter(174.0638, -39.2891, 10);//boarder of protected area
+// Set up Map / Configuration)
+
+var snazzy = require("users/aazuspan/snazzy:styles");
+snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+
+
+//Map.setOptions('Satellite');
+//Map.setCenter(174.0638, -39.2891, 10);//boarder of protected area
+
+
 
 //Import SRTM data
 //Search places and datasets for data 
