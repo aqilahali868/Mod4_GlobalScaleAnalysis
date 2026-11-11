@@ -7,8 +7,8 @@
 var srtm = ee.Image("CGIAR/SRTM90_V4");
 //Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'], min:0, max:2500}, 'srtm')
 
-//var srtm_fixed = srtm.add(10) //adds 10 to each pixel: check inspector before and after
-//Map.addLayer(srtm_fixed, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'], min:0, max:2500}, 'srtm_fixed')
+var srtm_fixed = srtm.add(10) //adds 10 to each pixel: check inspector before and after
+Map.addLayer(srtm_fixed, {palette: ['black', '#f84001', '#ff9407', 'yellow', 'white'], min:0, max:2500}, 'srtm_fixed')
 
 // Distribution of snow line at Mt. T (strm)
 // Map pixels categorised as snow (logic: pixel value >  output = 1 or 0)
@@ -23,8 +23,31 @@ var tree_line = srtm.gt(1015).selfMask()
 
 //.selfMask() removes zeros from computation e.g., <1800 = 0 i.e., not mapped
 
+//3.5
+//Imports
+var elevation = ee.Image("CGIAR/SRTM90_V4");
+var protected_areas = 
+var  slope = ee.Terrain.slope(srtm)
+
+
+// apply complex algorithm
+// Use terrain, an algorithm that returns several topographic variables from an elevation image
+var terrain = ee.Terrain.product(srtm_fixed);
+print ('terrain', terrain ) // print it to see what's inside
+
+// make images from the bands we are interested in
+var slope = terrain.select(['slope']) 
+var hillshade = terrain.select(['hillshade'])
+Map.addLayer (hillshade)
+Map.addLayer (slope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'slope')
 
 //3.6
-
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
 Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki') 
+// Apply a spatial reducer to estimate mean slope
+var slopeOutput = slope.reduceRegion({reducer: ee.REducer.mean(),
+  geomerty : taranaki, 
+  scale: 90
+})
+print ('slopeOutput', slopeOutput)
