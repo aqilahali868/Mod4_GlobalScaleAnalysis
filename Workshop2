@@ -126,7 +126,7 @@ var annualMeanTemperature = dataset
   .select('tavg')
   .mean() // this is the reducer
   .multiply(0.1); // scale pixels to real values 
-Map.setCenter(71.7, 52.4, 3);
+//Map.setCenter(71.7, 52.4, 3);
 Map.addLayer(annualMeanTemperature, meanTemperatureVis, 'Mean Annual Temperature');
 
 
