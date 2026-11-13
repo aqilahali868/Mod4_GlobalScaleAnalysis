@@ -8,27 +8,22 @@
 
 // Set up Map / Configuration)
 
-var snazzy = require("users/aazuspan/snazzy:styles");
-snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
-
-
-//Map.setOptions('Satellite');
-//Map.setCenter(174.0638, -39.2891, 10);//boarder of protected area
+//var snazzy = require("users/aazuspan/snazzy:styles");  // Terrain base map
+//snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+Map.setOptions('Satellite');
+Map.setCenter(174.0638, -39.2891, 10);//boarder of protected area
 
 
 
-//Import SRTM data
-//Search places and datasets for data 
+//Import SRTM data:  Search places and datasets for data 
 var srtm = ee.Image("CGIAR/SRTM90_V4")
 print(srtm)
 
-// Add image to current map 
-//Inspector shows elevation of pixel selected
-// Customise vis colour for readability 
+// Add image to current map: Inspector shows elevation of pixel selected
 Map.addLayer(srtm, {palette: ['black', 'blue', 'orange', 'yellow'],min: 0, max: 2500}, 'strm')
 //var elevationVis = {palette: ["60afff", "28c2ff", "2af5ff"]min: 0, max: 2500, palette: []
 // focus vis interest on above sea level 
-// colour setting {palette: [colour/hex code], min: , max:}
+// colour setting e.g., color{'blue'} or {palette: ['colour', 'hex code'], min: , max:}
 // every value outside of the max will be same colour as max vice versa for min
 
 //Features
