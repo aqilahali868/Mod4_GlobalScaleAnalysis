@@ -27,6 +27,7 @@ var tree_line = srtm.gt(1015).selfMask()
 // RQ: movement of tree lines as climate warms? e.g., up mountain or at higher elevations
 
 
+
 //TERRAIN
 // Use terrain, an algorithm that returns several topographic variables from an elevation image
 
@@ -35,7 +36,7 @@ var elevation = ee.Image("CGIAR/SRTM90_V4");
 var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 
 //Slope
-var  slope = ee.Terrain.slope(srtm)
+var  slope = ee.Terrain.slope(elevation)
 
 //Add data to map 
 //Map.addLayer(elevation,{palette: ['black', 'lime', 'yellow'], min:0, max:2500}, 'elevation')
@@ -46,6 +47,10 @@ var  slope = ee.Terrain.slope(srtm)
 //Set Map Options
 //Map.setOptions('Satellite');
 
+
+
+//Region Reducers
+//1. calculate the average slope of the national park.
 
 //Find taranaki only 
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME','Egmont National Park'))
@@ -60,17 +65,31 @@ scale: 90 //pixel size in meatres; from metadata
 print('mean_slope', mean_slope)
 
 
-// .select : make images from the choosen bands
-var slope = terrain.select(['slope']) 
-var hillshade = terrain.select(['hillshade'])
-Map.addLayer (hillshade, {}, 'hillshade')
-Map.addLayer (slope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'selected')
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
+//Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki') 
+// Apply a spatial reducer to estimate mean slope
+var slopeOutput = slope.reduceRegion({reducer: ee.REducer.mean(),
+  geomerty : taranaki, 
+  scale: 90
+})
+print ('slopeOutput', slopeOutput)
 
-// .clip : clipping to see any changes
+
+// Try clipping to see if it's any different.
 var taranakiSlope = slope.clip(taranaki)
-Map.addLayer(taranakiSlop, {}, 'clipped')
+//Map.addLayer (taranakiSlope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'taranaki slope')
+
+var slopeOutput2 = taranakiSlope.reduceRegion({
+  reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('slopeOutput2', slopeOutput2) // same answer
 
 
+
+//2. calculate the maximum and minimum elevation of the park.
 // Max elevation - spatial reducer  e.g., Reducer.minMax or Reducer.count
 var max_elevation = elevation.reduceRegion({
 reducer: ee.Reducer.minMax(), 
@@ -80,21 +99,7 @@ scale: 90
 print('max_elevation', max_elevation)
 
 
-var terrain = ee.Terrain.product(dataset);
-print ('terrain', terrain ) // print it to see what's inside
-
-
-//3.6
-var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
-var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
-//Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki') 
-// Apply a spatial reducer to estimate mean slope
-//var slopeOutput = slope.reduceRegion({reducer: ee.REducer.mean(),
-//  geomerty : taranaki, 
-//  scale: 90
-//})
-//print ('slopeOutput', slopeOutput)
-
+//3. calculate area above 1500m occurs inside the national park.
 
 //3.7
 var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
