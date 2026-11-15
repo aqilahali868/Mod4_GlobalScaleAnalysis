@@ -100,8 +100,20 @@ print('max_elevation', max_elevation)
 
 
 //3. calculate area above 1500m occurs inside the national park.
+// Get area of >1500m
+var areaGt1500m = elevGt1500 // binary 1 == yes
+  .multiply (ee.Image.pixelArea()) // get the area of each pixel
+  .reduceRegion({
+  reducer: ee.Reducer.sum(), // sum all pixel areas together
+  geometry: taranaki,
+  scale:90 
+})
+print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // in square metres
+print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // in square metres
 
-//3.7
+
+
+//Image Reducer
 var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
 print (dataset) // 12 images where each one is a month
 
