@@ -1,0 +1,19 @@
+//Class Activity. 
+
+//In a new script navigate the data catalogue and find one image data file to visualise in Earth Engine. 
+
+//Import the image data into your script and visualise it. 
+//Now do the same for a feature. 
+//When you’re done, click on Get Link and then copy the https path to the Google Doc below. 
+//We’ll take 10-20 minutes for this.
+
+//Here are some tips for this one: 
+//Choose a single image (not an image collection)
+//Choose a single feature (not a feature collection - try your best!)
+//If you’re having trouble finding it, import it and then use Map.centerObject() to make Earth Engine zoom to it.
+//Note: this is not an assignment, simply an in-class exercise).
+//Note: It’s not necessary to save this.
+
+var forest = ee.ImageCollection("projects/nature-trace/assets/forest_typology/forest_typology_2020_v1_0_collection");
+
+ 
