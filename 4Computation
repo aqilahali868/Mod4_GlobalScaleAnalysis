@@ -84,8 +84,6 @@ var terrain = ee.Terrain.product(dataset);
 print ('terrain', terrain ) // print it to see what's inside
 
 
-
-
 //3.6
 var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
