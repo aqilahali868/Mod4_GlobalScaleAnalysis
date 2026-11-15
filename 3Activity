@@ -15,5 +15,5 @@
 //Note: It’s not necessary to save this.
 
 var forest = ee.ImageCollection("projects/nature-trace/assets/forest_typology/forest_typology_2020_v1_0_collection");
-
+Map.addLayer(forest, 'forest');
  
