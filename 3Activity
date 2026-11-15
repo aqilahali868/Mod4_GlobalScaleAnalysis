@@ -8,7 +8,6 @@
 //Choose a single feature (not a feature collection - try your best!)
 //If you’re having trouble finding it, import it and then use Map.centerObject() to make Earth Engine zoom to it.
 
-
 var dataset = ee.Image('ACA/reef_habitat/v2_0');
 
 // Teti'aroa, an atoll in French Polynesia.
