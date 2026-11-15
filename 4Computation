@@ -165,6 +165,6 @@ var trueColourVis = {
 Map.setCenter(146.746, -19.529, 9);
 Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat');
 
-// Using median reducer to remove cloudfs from small image collection for tsv
+// Using median reducer to remove clouds from small image collection for tsv
 var LandsatMedian = trueColour.median()
 Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
