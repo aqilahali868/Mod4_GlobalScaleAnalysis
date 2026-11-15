@@ -21,16 +21,17 @@ print(srtm)
 // Add image to current map: Inspector shows elevation of pixel selected
 Map.addLayer(srtm, {palette: ['blue','green', 'red'],min: 0, max: 2500}, 'strm');
 // {color: [''], min: 0, max: 2500}, 'layer name'
-// focus vis interest on above sea level 
 // color setting e.g., color{'blue'} or {palette: ['colour', 'hex code'], min: , max:}
-// every value outside of the max will be same colour as max vice versa for min
+
 
 // Set up visualisation parameters
 var elevationVis = {
   min: 0, 
   max:2500, 
   palette:['blue','green','yellow', 'red']};
-//Add data layer to map w/ cuvtom vis
+//Add data elevation layer to map w/ cuvtom vis
+// focus vis interest on above sea level 
+// every value outside of the max will be same colour as max 
 Map.addLayer(srtm, elevationVis, 'Elevation');
 
 //Features
