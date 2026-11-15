@@ -40,7 +40,6 @@ var my_hello_function = function(string) {
 print(my_hello_function('world'));
 
 
-
 //Computing with Earth Engine
 var a = 1;
 var b = 2;
@@ -57,6 +56,8 @@ print(yearList)
 
 var yearList2 = ee.List.sequence(1980, 2025, 10);
 print(yearList2)
+
+// functions: buffer, dissolve, convexHull, reduce, filter, add, map, compute 
 
 
 
