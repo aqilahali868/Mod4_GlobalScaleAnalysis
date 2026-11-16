@@ -45,18 +45,19 @@ Map.addLayer(nl_2000, {}, 'Nighttime Lights 2000');
 Map.addLayer(nl_2013,{}, 'Nighttime Lights 2013');
 
 //Vector Data
-users/murrnick/mb5370/worldgrid_5deg; // 5 degree grid
-users/murrnick/mb5370/worldgrid_2deg; // 2 degree grid
-users/murrnick/mb5370/worldgrid_1deg; // 1 degree grid
+//users/murrnick/mb5370/worldgrid_5deg; // 5 degree grid
+//users/murrnick/mb5370/worldgrid_2deg; // 2 degree grid
+//users/murrnick/mb5370/worldgrid_1deg; // 1 degree grid
 
 // Ecoregions
 var ecoregions = ee.FeatureCollection("RESOLVED/ECOREGIONS/2017")
 Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
 
 // Import a coastline
-var coast = ee.FeatureCollecction('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
-Map.addLayers(coasts, {color:'yellow'}, 'coast')
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
+print(coast, 'coast')
+Map.addLayer(coast, {color:'yellow'}, 'coast')
 
-var coastEcoregions  = coast.filter(ee.Filter.bounds '')
+var coastEcoregions = coast.filter(ee.Filter.bounds('coast'))
 
 
