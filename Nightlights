@@ -36,11 +36,27 @@ print('Nightlights collection:', nl);
 print('Nightlights 2000:', nl_2000);
 print('Nightlights 2013:', nl_2013);
 
-
+// Selecting for nightlights
 var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000').select(['avg_vis'], ['nightlight']) //select and rename
 var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013').select(['avg_vis'], ['nightlight'])
 print ('nightlight 2000 processed', nl_2000)
 
-Map.addLayer(nl_2000, nighttimeLightsVis, 'Nighttime Lights 2000');
-Map.addLayer(nl_2013, nighttimeLightsVis, 'Nighttime Lights 2013');
+Map.addLayer(nl_2000, {}, 'Nighttime Lights 2000');
+Map.addLayer(nl_2013,{}, 'Nighttime Lights 2013');
+
+//Vector Data
+users/murrnick/mb5370/worldgrid_5deg; // 5 degree grid
+users/murrnick/mb5370/worldgrid_2deg; // 2 degree grid
+users/murrnick/mb5370/worldgrid_1deg; // 1 degree grid
+
+// Ecoregions
+var ecoregions = ee.FeatureCollection("RESOLVED/ECOREGIONS/2017")
+Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
+
+// Import a coastline
+var coast = ee.FeatureCollecction('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
+Map.addLayers(coasts, {color:'yellow'}, 'coast')
+
+var coastEcoregions  = coast.filter(ee.Filter.bounds '')
+
 
