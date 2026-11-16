@@ -51,6 +51,7 @@ Map.addLayer(nl_2013,{}, 'Nighttime Lights 2013');
 
 // Ecoregions
 var ecoregions = ee.FeatureCollection("RESOLVED/ECOREGIONS/2017")
+print(ecoregions, 'ecoregions')
 Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
 
 // Import a coastline
@@ -58,6 +59,16 @@ var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthC
 print(coast, 'coast')
 Map.addLayer(coast, {color:'yellow'}, 'coast')
 
+// Coast - Ecoregion Pipline 
+
 var coastEcoregions = coast.filter(ee.Filter.bounds('coast'))
 
+
+var nz = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //Import countries data
+        .filter(ee.Filter.eq('country_co', 'NZ')) // spatial filter to country boarder
+var nz_nps = ee.FeatureCollection("WCMC/WDPA/current/polygons") //Import PA data 
+        .filter(ee.Filter.eq('IUCN_CAT', 'II')) //text filter to NP category iucn II
+        .filter(ee.Filter.bounds(nz))         // NPs within NZ boundry only 
+print('Number NPs in NZ', nz_nps.size())
+Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NZ National Parks')
 
