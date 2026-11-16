@@ -50,25 +50,99 @@ Map.addLayer(nl_2013,{}, 'Nighttime Lights 2013');
 //users/murrnick/mb5370/worldgrid_1deg; // 1 degree grid
 
 // Ecoregions
-var ecoregions = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017") 
-print(ecoregions, 'ecoregions')
-Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
+
+var ecoRegions = ee.FeatureCollection('RESOLVE/ECOREGIONS/2017');
+
+// patch updated colors
+var colorUpdates = [
+{ECO_ID: 204, COLOR: '#B3493B'},
+{ECO_ID: 245, COLOR: '#267400'},
+{ECO_ID: 259, COLOR: '#004600'},
+{ECO_ID: 286, COLOR: '#82F178'},
+{ECO_ID: 316, COLOR: '#E600AA'},
+{ECO_ID: 453, COLOR: '#5AA500'},
+{ECO_ID: 317, COLOR: '#FDA87F'},
+{ECO_ID: 763, COLOR: '#A93800'},
+];
+
+// loop over all other features and create a new style property for styling
+// later on
+var ecoRegions = ecoRegions.map(function(f) {
+  var color = f.get('COLOR');
+  return f.set({style: {color: color, width: 0}});
+});
+
+// make styled features for the regions we need to update colors for,
+// then strip them from the main asset and merge in the new feature
+for (var i=0; i < colorUpdates.length; i++) {
+  colorUpdates[i].layer = ecoRegions
+      .filterMetadata('ECO_ID','equals',colorUpdates[i].ECO_ID)
+      .map(function(f) {
+        return f.set({style: {color: colorUpdates[i].COLOR, width: 0}});
+      });
+
+  ecoRegions = ecoRegions
+      .filterMetadata('ECO_ID','not_equals',colorUpdates[i].ECO_ID)
+      .merge(colorUpdates[i].layer);
+}
+
+// use style property to color shapes
+var ecoreg = ecoRegions.style({styleProperty: 'style'});
+
+Map.addLayer(ecoreg, {}, 'RESOLVE/ECOREGIONS/2017');
+
 
 // Import a coastline
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
-print(coast, 'coast')
+print(coast.size(), 'coast')
 Map.addLayer(coast, {color:'yellow'}, 'coast')
 
 // Coast - Ecoregion Pipline 
+ // Filter ecoregions to coastal bounds
 
-var coastEcoregions = coast.filter(ee.Filter.bounds('coast'))
+// Filter ecoregions to coastline
+var ecocoast = ee.FeatureCollection('RESOLVE/ECOREGIONS/2017')
+.filterBounds(coast.geometry());
+
+var colorUpdates = [
+{ECO_ID: 204, COLOR: '#B3493B'},
+{ECO_ID: 245, COLOR: '#267400'},
+{ECO_ID: 259, COLOR: '#004600'},
+{ECO_ID: 286, COLOR: '#82F178'},
+{ECO_ID: 316, COLOR: '#E600AA'},
+{ECO_ID: 453, COLOR: '#5AA500'},
+{ECO_ID: 317, COLOR: '#FDA87F'},
+{ECO_ID: 763, COLOR: '#A93800'},
+];
+
+// loop over all other features and create a new style property for styling
+// later on
+var ecocoast = ecocoast.map(function(f) {
+  var color = f.get('COLOR');
+  return f.set({style: {color: color, width: 0}});
+});
+
+// make styled features for the regions we need to update colors for,
+// then strip them from the main asset and merge in the new feature
+for (var i=0; i < colorUpdates.length; i++) {
+  colorUpdates[i].layer = ecoRegions
+      .filterMetadata('ECO_ID','equals',colorUpdates[i].ECO_ID)
+      .map(function(f) {
+        return f.set({style: {color: colorUpdates[i].COLOR, width: 0}});
+      });
+
+  ecocoast = ecocoast
+      .filterMetadata('ECO_ID','not_equals',colorUpdates[i].ECO_ID)
+      .merge(colorUpdates[i].layer);
+}
+
+// use style property to color shapes
+var ecocoast = ecocoast.style({styleProperty: 'style'});
+// Display coastal ecoregions
+Map.addLayer(ecocoast, {}, 'Coastal ecoregions');
+
+// Check number of features
+print('Coastal ecoregions:', ecocoast);
 
 
-var nz = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //Import countries data
-        .filter(ee.Filter.eq('country_co', 'NZ')) // spatial filter to country boarder
-var nz_nps = ee.FeatureCollection("WCMC/WDPA/current/polygons") //Import PA data 
-        .filter(ee.Filter.eq('IUCN_CAT', 'II')) //text filter to NP category iucn II
-        .filter(ee.Filter.bounds(nz))         // NPs within NZ boundry only 
-print('Number NPs in NZ', nz_nps.size())
-Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NZ National Parks')
 
