@@ -50,7 +50,7 @@ Map.addLayer(nl_2013,{}, 'Nighttime Lights 2013');
 //users/murrnick/mb5370/worldgrid_1deg; // 1 degree grid
 
 // Ecoregions
-var ecoregions = ee.FeatureCollection("RESOLVED/ECOREGIONS/2017")
+var ecoregions = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017") 
 print(ecoregions, 'ecoregions')
 Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
 
