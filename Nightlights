@@ -144,5 +144,6 @@ Map.addLayer(ecocoast, {}, 'Coastal ecoregions');
 // Check number of features
 print('Coastal ecoregions:', ecocoast);
 
+//Global Change 
 
 
