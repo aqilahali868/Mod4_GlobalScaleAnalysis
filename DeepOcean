@@ -11,8 +11,6 @@
 //You can use the ‘bedrock’ band of this dataset.
 
 
-
-
 //Part 2. Build a raster map of each of the following major ecosystem types. 
 //You will need to use the gt and lt functions for images. 
 //Hint, you can even combine them into one statement using the .and() function. Don’t forget .selfMask() can help remove the ‘not’ areas from your map, like land.
@@ -21,7 +19,6 @@
 //Part 3. Add at least one vector dataset to your map. 
 //Search the Earth Engine catalogue (or the internet) for at least one useful vector dataset that helps a user understand the distribution of some other key feature of the ocean. 
 //Examples of this include protected areas, country EEZ’s, fishing area, high seas, hydrothermal vents and so on. Explain it in the text of your site.
-
 
 
 //Part 3. Visualise your map in a standalone earth engine script. 
