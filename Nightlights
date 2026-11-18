@@ -20,7 +20,6 @@ Map.addLayer(population_2000, population_vis, 'population_count_2000');
 Map.addLayer(population_2015, population_vis, 'population_count_2015');
 
 
-
  // Nighttime lights
 var nl = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS");
 
